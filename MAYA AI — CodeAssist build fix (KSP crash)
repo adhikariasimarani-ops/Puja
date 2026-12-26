@@ -1,0 +1,14 @@
+Fix (no app source code changed):
+  1. KSP removed completely (plugin + version + root/app plugin aliases).
+  2. Room compiler now runs through KAPT:  kapt(room-compiler)
+  3. Room downgraded 2.7.1 -> 2.6.1 (stable, KAPT-friendly) and room-ktx re-added
+     (in 2.6.x, Flow/suspend DAO support lives in room-ktx).
+  4. room.schemaLocation moved into kapt { arguments { ... } }.
+  5. Hilt stays on KAPT (unchanged).
+
+Harmless warnings you may still see (not errors):
+  - "Room cannot create an SQLite connection to verify the queries" (KAPT/KSP query-verify skipped on device)
+  - targetSdk 35 edge-to-edge (MainActivity already calls enableEdgeToEdge())
+
+Import: extract -> import in CodeAssist -> Compatibility mode -> let sync finish -> Run Debug · app.
+If it still fails, send the first "error:" line of the log.
